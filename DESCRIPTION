@@ -1,0 +1,41 @@
+Package: HWInfoLSTM
+Type: Package
+Title: Holt-Winters Informed LSTM for Time Series Forecasting
+Version: 0.1.0
+Authors@R: c(
+    person(given = "Md", family = "Yeasin", role = "aut"),
+    person(given = "Ranjit Kumar", family = "Paul",
+           email = "ranjitstat@gmail.com", role = c("aut", "cre")),
+    person(given = "Pushkar", family = "Bora", role = "aut")
+  )
+Description: Trains a Long Short-Term Memory (LSTM) network for univariate
+    time series forecasting using a composite loss function that blends the
+    standard mean squared error (MSE) with a loss guided by a Holt-Winters
+    model. The Holt-Winters model is an exponential smoothing state space
+    model with error, trend and seasonal components (ETS), fitted with the
+    'forecast' package. It is either selected automatically by the Akaike
+    information criterion (AIC) or specified manually through the smoothing
+    parameters. The loss is (1 - lambda) * MSE(prediction, observation) +
+    lambda * MSE(prediction, Holt-Winters fit), where lambda is a weight
+    between 0 (standard LSTM) and 1 (fully Holt-Winters guided). The best
+    lambda is chosen by the training root mean squared error (RMSE) over a
+    user-supplied grid, and the LSTM hyperparameters can be supplied
+    manually or tuned by grid search. Functions for out-of-sample
+    forecasting, accuracy measures and plots are provided. The methodology
+    is motivated by hybrid forecasting framework proposed by Yeasin and Paul
+    (2024) <doi:10.1007/s11227-023-05542-3>.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: torch (>= 0.12.0), coro, ggplot2 (>= 3.4.0), cli (>= 3.6.0),
+        forecast, stats, utils
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
+NeedsCompilation: no
+Packaged: 2026-11-24 03:58:15 UTC; borap
+Author: Md Yeasin [aut],
+  Ranjit Kumar Paul [aut, cre],
+  Pushkar Bora [aut]
+Maintainer: Ranjit Kumar Paul <ranjitstat@gmail.com>
+Repository: CRAN
+Date/Publication: 2026-12-20 18:30:22 UTC
